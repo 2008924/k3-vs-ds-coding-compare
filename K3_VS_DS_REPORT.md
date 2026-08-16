@@ -15,7 +15,7 @@
 
 ## 二、实验设计
 
-- **同 harness 双跑**：统一用 dsh（DeepSeek Harness），K3 经 `llm-pi-ai.providers.moonshot` 路由接入（`--patch` 单次覆盖默认模型，不影响全局配置）——消除 harness 变量
+- **同 harness 双跑**：统一用 dsh（DeepSeek Harness），K3 经 `llm-pi-ai.providers.moonshot` 路由接入（`--patch` 单次覆盖默认模型，不影响全局配置）——消除 harness 变量。**主动坦白：dsh 是 DeepSeek 官方 harness（V4 Pro 主场，官方评测同款）；K3 在 dsh 里是通用 OpenAI 兼容接入，可能被低估——这是控制变量的有意选择**（K3 官方 harness 是 Kimi Code，两边各用各的 harness 则结果无法归因）
 - **2 任务 × 3 线**：
   - 任务 A：mcsim（蒙特卡洛模拟器 CLI，需求发散）
   - 任务 B：kvstore（带 WAL 的持久化键值存储，需求具体、有设计决策空间）
